@@ -21,7 +21,13 @@ return {
     },
     config = function()
         require("mason").setup()
-        require("mason-lspconfig").setup()
+        require("mason-lspconfig").setup({
+            -- golangci-lint-langserver v0.0.12 panics on `textDocument/didSave`
+            -- ("send on closed channel") and restarts, which makes Go buffers
+            -- churn every time they are saved. It provides no completions, so run
+            -- `golangci-lint` from the CLI instead of attaching it as a server.
+            automatic_enable = { exclude = { "golangci_lint_ls" } },
+        })
         require("mason-tool-installer").setup({
             ensure_installed = {
                 "gopls",
@@ -134,6 +140,7 @@ return {
         vim.keymap.set("n", "<leader>F", function()
             vim.lsp.buf.format({ async = true, filtertext = "fallback" })
         end, { desc = "Format buffer" })
+        vim.keymap.set("n", "<leader>lr", "<cmd>LspRestart<cr>", { desc = "Restart LSP clients" })
         vim.keymap.set("n", "df", vim.diagnostic.open_float, { desc = "Show line diagnostics" })
         vim.keymap.set("n", "<leader>cc", function()
             vim.lsp.codelens.refresh()
