@@ -1,7 +1,7 @@
 return {
-    'saghen/blink.cmp',
-    build = 'cargo build --release', -- for delimiters
-    dependencies = { 'rafamadriz/friendly-snippets' },
+    "saghen/blink.cmp",
+    build = "cargo build --release", -- for delimiters
+    dependencies = { "rafamadriz/friendly-snippets" },
     version = "1.*",
     lazy = false,
     opts = {
@@ -20,6 +20,9 @@ return {
             ["<Left>"] = false,
             ["<C-y>"] = { "select_and_accept", "fallback" },
             ["<C-e>"] = { "cancel", "fallback" },
+            -- Cancels the menu when it is open, otherwise falls through to the
+            -- global `<C-c>` -> `<Esc>` mapping.
+            ["<C-c>"] = { "cancel", "fallback" },
         },
         snippets = { preset = "default" },
         appearance = {
@@ -40,7 +43,7 @@ return {
                             end,
                         },
                     },
-                }
+                },
             },
             accept = { auto_brackets = { enabled = true } },
 
@@ -50,8 +53,6 @@ return {
                 -- treesitter_highlighting = true,
                 -- window = { border = "rounded" },
             },
-
-
         },
 
         sources = {
@@ -59,7 +60,6 @@ return {
         },
 
         fuzzy = { implementation = "prefer_rust_with_warning" },
-
     },
     opts_extend = { "sources.default" },
 }

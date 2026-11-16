@@ -5,7 +5,7 @@ return {
         dependencies = {
             {
 
-                "nvim-treesitter/nvim-treesitter-textobjects",
+                "nvim-treesitter-textobjects",
                 branch = "main",
                 init = function()
                     -- Disable entire built-in ftplugin mappings to avoid conflicts.
@@ -18,40 +18,51 @@ return {
                     -- vim.g.no_rust_maps = true
                     -- vim.g.no_go_maps = true
                 end,
-
-            }
+            },
         },
         build = ":TSUpdate",
         config = function()
-            require("nvim-treesitter-textobjects").setup {}
+            require("nvim-treesitter-textobjects").setup({
+                move = { set = "]] ", next = "]m", previous = "[m" },
+                select = { next = "]m", previous = "[m" },
+                swap = { enable = true },
+            })
+
             local treesitter = require("nvim-treesitter")
             treesitter.setup()
-            treesitter.setup()
-
+            -- Runs asynchronously and is a no-op once the parsers exist, so unlike
+            -- `install({...}):wait(300000)` this no longer blocks startup.
             treesitter.install({
-                "rust",
-                "javascript",
+                "bash",
+                "css",
+                "dockerfile",
                 "go",
+                "gotmpl",
+                "hcl",
+                "html",
+                "http",
+                "javascript",
+                "json",
+                "lua",
+                "markdown",
+                "markdown_inline",
                 "python",
+                "regex",
+                "rust",
+                "sql",
+                "terraform",
+                "toml",
+                "tsv",
+                "tsx",
+                "typescript",
                 "vim",
                 "vimdoc",
                 "yaml",
                 "zsh",
-                "typescript",
-                "toml",
-                "tsx",
-                "tsv",
-                "terraform",
-                "sql",
-                "regex",
-                "html",
-                "css",
-                "json",
-                "bash",
-                "http",
-                "dockerfile",
             })
-                :wait(300000) -- wait max. 5 minutes    end,
+
+            vim.treesitter.language.add("gotmpl")
+
             local grp = vim.api.nvim_create_augroup("treesitter-group", { clear = true })
             vim.api.nvim_create_autocmd("FileType", {
                 group = grp,

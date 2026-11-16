@@ -118,8 +118,7 @@ return {
         local dap_virtual_text = require("nvim-dap-virtual-text")
 
         -- Dap virtual text
-        dap_virtual_text.setup {}
-
+        dap_virtual_text.setup({})
 
         mason_dap.setup({
             ensure_installed = { "delve" },
@@ -127,8 +126,8 @@ return {
             handlers = {
                 function(cfg)
                     require("mason-nvim-dap").default_setup(cfg)
-                end
-            }
+                end,
+            },
         })
 
         dap.configurations = {
@@ -158,7 +157,7 @@ return {
         }
 
         -- Dap ui
-        ui.setup {}
+        ui.setup({})
         vim.fn.sign_define("DapBreakpoint", { text = "🐞" })
 
         dap.listeners.before.attach.dapui_config = function()
@@ -173,5 +172,5 @@ return {
         dap.listeners.before.event_exited.dapui_config = function()
             ui.close()
         end
-    end
+    end,
 }

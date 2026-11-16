@@ -3,11 +3,11 @@ return {
         "nvim-mini/mini.pairs",
         version = false,
         config = function()
-            require('mini.pairs').setup()
-        end
+            require("mini.pairs").setup()
+        end,
     },
     {
-        'nvim-mini/mini.surround',
+        "nvim-mini/mini.surround",
         version = false,
 
         config = function()
@@ -23,58 +23,58 @@ return {
             --   suffix_next = 'n', -- Suffix to search with "next" method
             -- },
             require("mini.surround").setup()
-        end
+        end,
     },
     {
-        'nvim-mini/mini.cmdline',
+        "nvim-mini/mini.cmdline",
         version = false,
 
         config = function()
-            require('mini.cmdline').setup()
-        end
+            require("mini.cmdline").setup()
+        end,
     },
     {
-        'nvim-mini/mini.notify',
+        "nvim-mini/mini.notify",
         version = false,
         config = function()
-            require('mini.notify').setup({
-                lsp_progress = { enable = false }
+            require("mini.notify").setup({
+                lsp_progress = { enable = false },
             })
-        end
+        end,
     },
     {
-        'nvim-mini/mini.indentscope',
+        "nvim-mini/mini.indentscope",
         version = false,
 
         config = function()
-            require('mini.indentscope').setup()
-        end
+            require("mini.indentscope").setup()
+        end,
     },
     {
-        'nvim-mini/mini.hipatterns',
+        "nvim-mini/mini.hipatterns",
         version = false,
         config = function()
-            local hipatterns = require('mini.hipatterns')
+            local hipatterns = require("mini.hipatterns")
             hipatterns.setup({
                 highlighters = {
                     -- Highlight standalone 'FIXME', 'HACK', 'TODO', 'NOTE'
-                    fixme     = { pattern = '%f[%w]()FIXME()%f[%W]', group = 'MiniHipatternsFixme' },
-                    hack      = { pattern = '%f[%w]()HACK()%f[%W]', group = 'MiniHipatternsHack' },
-                    todo      = { pattern = '%f[%w]()TODO()%f[%W]', group = 'MiniHipatternsTodo' },
-                    note      = { pattern = '%f[%w]()NOTE()%f[%W]', group = 'MiniHipatternsNote' },
+                    fixme = { pattern = "%f[%w]()FIXME()%f[%W]", group = "MiniHipatternsFixme" },
+                    hack = { pattern = "%f[%w]()HACK()%f[%W]", group = "MiniHipatternsHack" },
+                    todo = { pattern = "%f[%w]()TODO()%f[%W]", group = "MiniHipatternsTodo" },
+                    note = { pattern = "%f[%w]()NOTE()%f[%W]", group = "MiniHipatternsNote" },
 
                     -- Highlight hex color strings (`#rrggbb`) using that color
                     hex_color = hipatterns.gen_highlighter.hex_color(),
                 },
             })
-        end
+        end,
     },
     {
-        'nvim-mini/mini.cursorword',
+        "nvim-mini/mini.cursorword",
         version = false,
         config = function()
-            require('mini.cursorword').setup()
-        end
+            require("mini.cursorword").setup()
+        end,
     },
     {
         "nvim-mini/mini.comment",
@@ -90,8 +90,5 @@ return {
         dependencies = {
             "JoosepAlviste/nvim-ts-context-commentstring",
         },
-    }
-
-
-
+    },
 }

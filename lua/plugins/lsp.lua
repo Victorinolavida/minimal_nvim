@@ -43,7 +43,6 @@ return {
                 "tailwindcss",
                 "clangd",
                 "ts_ls",
-                "jdtls",
                 "yamlls",
                 "dockerls",
                 "docker_compose_language_service",

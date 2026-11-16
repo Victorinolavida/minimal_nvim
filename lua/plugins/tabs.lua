@@ -1,21 +1,21 @@
 return {
-    'nanozuki/tabby.nvim',
+    "nanozuki/tabby.nvim",
     dependencies = { { "nvim-mini/mini.icons", opts = {} } },
     config = function()
         local theme = {
-            fill = 'TabLineFill',
-            head = 'TabLine',
-            current_tab = 'TabLineSel',
-            tab = 'TabLine',
-            win = 'TabLine',
-            tail = 'TabLine',
+            fill = "TabLineFill",
+            head = "TabLine",
+            current_tab = "TabLineSel",
+            tab = "TabLine",
+            win = "TabLine",
+            tail = "TabLine",
         }
-        require('tabby').setup({
+        require("tabby").setup({
             line = function(line)
                 return {
                     {
-                        { '  ', hl = { fg = '#7FBBB3', bg = '#414B50' } },
-                        line.sep('', theme.head, theme.fill),
+                        { "  ", hl = { fg = "#7FBBB3", bg = "#414B50" } },
+                        line.sep("", theme.head, theme.fill),
                     },
                     line.tabs().foreach(function(tab)
                         local hl = tab.is_current() and theme.current_tab or theme.tab
@@ -27,7 +27,7 @@ return {
 
                         -- indicate if any of buffers in tab have unsaved changes
                         local modified = false
-                        local win_ids = require('tabby.module.api').get_tab_wins(tab.id)
+                        local win_ids = require("tabby.module.api").get_tab_wins(tab.id)
                         for _, win_id in ipairs(win_ids) do
                             if pcall(vim.api.nvim_win_get_buf, win_id) then
                                 local bufid = vim.api.nvim_win_get_buf(win_id)
@@ -39,20 +39,20 @@ return {
                         end
 
                         return {
-                            line.sep('', hl, theme.fill),
+                            line.sep("", hl, theme.fill),
                             tab.number(),
                             tab_name,
-                            modified and '',
-                            tab.close_btn(''),
-                            line.sep('', hl, theme.fill),
+                            modified and "",
+                            tab.close_btn(""),
+                            line.sep("", hl, theme.fill),
                             hl = hl,
-                            margin = ' ',
+                            margin = " ",
                         }
                     end),
                     line.spacer(),
                     {
-                        line.sep('', theme.tail, theme.fill),
-                        { '  ', hl = theme.tail },
+                        line.sep("", theme.tail, theme.fill),
+                        { "  ", hl = theme.tail },
                     },
                     hl = theme.fill,
                 }
