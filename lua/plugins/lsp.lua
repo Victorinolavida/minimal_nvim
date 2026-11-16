@@ -1,7 +1,7 @@
 return {
     "neovim/nvim-lspconfig",
     dependencies = {
-        { "mason-org/mason.nvim", config = true },
+        { "mason-org/mason.nvim" },
         "mason-org/mason-lspconfig.nvim",
         "WhoIsSethDaniel/mason-tool-installer.nvim",
         -- capabilities are read from blink.cmp below, so it has to be loaded first
@@ -26,15 +26,8 @@ return {
             -- ("send on closed channel") and restarts, which makes Go buffers
             -- churn every time they are saved. It provides no completions, so run
             -- `golangci-lint` from the CLI instead of attaching it as a server.
-            automatic_enable = { exclude = { "golangci_lint_ls" } },
-        })
-        require("mason-tool-installer").setup({
             ensure_installed = {
                 "gopls",
-                "gofumpt",
-                "goimports",
-                "golangci_lint_ls",
-                "delve",
                 "lua_ls",
                 "rust_analyzer",
                 "html",
@@ -43,9 +36,19 @@ return {
                 "tailwindcss",
                 "clangd",
                 "ts_ls",
+                "jdtls",
                 "yamlls",
                 "dockerls",
                 "docker_compose_language_service",
+            },
+            automatic_enable = { exclude = { "golangci_lint_ls" } },
+        })
+        require("mason-tool-installer").setup({
+            ensure_installed = {
+                "gofumpt",
+                "goimports",
+                "golangci-lint",
+                "delve",
             },
         })
 
@@ -127,9 +130,16 @@ return {
         vim.api.nvim_create_autocmd("LspDetach", {
             group = group,
             callback = function(args)
+                local buf = args.buf
+
+                if #vim.lsp.get_clients({ bufnr = buf }) > 0 then
+                    return
+                end
+
                 for _, lhs in ipairs(buffer_maps[args.buf] or {}) do
                     pcall(vim.keymap.del, "n", lhs, { buffer = args.buf })
                 end
+
                 buffer_maps[args.buf] = nil
                 vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
             end,
@@ -137,12 +147,16 @@ return {
 
         -- Global mappings
         vim.keymap.set("n", "<leader>F", function()
-            vim.lsp.buf.format({ async = true, filtertext = "fallback" })
+            require("conform").format({
+                async = true,
+                lsp_format = "fallback",
+            })
         end, { desc = "Format buffer" })
-        vim.keymap.set("n", "<leader>lr", "<cmd>LspRestart<cr>", { desc = "Restart LSP clients" })
+        vim.keymap.set("n", "<leader>lr", "<cmd>lsp restart<cr>", { desc = "Restart LSP clients" })
         vim.keymap.set("n", "df", vim.diagnostic.open_float, { desc = "Show line diagnostics" })
         vim.keymap.set("n", "<leader>cc", function()
-            vim.lsp.codelens.refresh()
+            vim.lsp.codelens.enable(false, { bufnr = 0 })
+            vim.lsp.codelens.enable(true, { bufnr = 0 })
         end, { desc = "Refresh code lenses" })
         vim.keymap.set("n", "<leader>ch", function()
             local enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = 0 })

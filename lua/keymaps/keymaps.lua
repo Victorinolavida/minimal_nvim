@@ -34,8 +34,6 @@ vim.keymap.set(
 -- default (|lsp-defaults|). Rename is also on `<leader>rn`.
 vim.keymap.set("n", "<leader>X", "<cmd>!chmod +x %<CR>", { silent = true, desc = "makes file executable" })
 
-vim.keymap.set("n", "<leader>re", "<cmd>restart<cr>", { desc = "Restart config (:restart)" })
-
 -- native undotree
 vim.keymap.set("n", "<leader>u", function()
     vim.cmd.packadd("nvim.undotree")
