@@ -131,17 +131,22 @@ return {
             group = group,
             callback = function(args)
                 local buf = args.buf
+                local client_id = args.data.client_id
 
-                if #vim.lsp.get_clients({ bufnr = buf }) > 0 then
+                local remaining = vim.tbl_filter(function(client)
+                    return client.id ~= client_id
+                end, vim.lsp.get_clients({ bufnr = buf }))
+
+                if #remaining > 0 then
                     return
                 end
 
-                for _, lhs in ipairs(buffer_maps[args.buf] or {}) do
-                    pcall(vim.keymap.del, "n", lhs, { buffer = args.buf })
+                for _, lhs in ipairs(buffer_maps[buf] or {}) do
+                    pcall(vim.keymap.del, "n", lhs, { buffer = buf })
                 end
 
-                buffer_maps[args.buf] = nil
-                vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
+                buffer_maps[buf] = nil
+                vim.lsp.inlay_hint.enable(false, { bufnr = buf })
             end,
         })
 
