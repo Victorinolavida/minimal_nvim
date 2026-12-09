@@ -7,26 +7,31 @@ return {
 
                 "nvim-treesitter-textobjects",
                 branch = "main",
-                init = function()
-                    -- Disable entire built-in ftplugin mappings to avoid conflicts.
-                    -- See https://github.com/neovim/neovim/tree/master/runtime/ftplugin for built-in ftplugins.
-                    vim.g.no_plugin_maps = true
-
-                    -- Or, disable per filetype (add as you like)
-                    -- vim.g.no_python_maps = true
-                    -- vim.g.no_ruby_maps = true
-                    -- vim.g.no_rust_maps = true
-                    -- vim.g.no_go_maps = true
-                end,
             },
         },
         build = ":TSUpdate",
         config = function()
-            require("nvim-treesitter-textobjects").setup({
-                move = { set = "]] ", next = "]m", previous = "[m" },
-                select = { next = "]m", previous = "[m" },
-                swap = { enable = true },
-            })
+            require("nvim-treesitter-textobjects").setup({})
+            for lhs, capture in pairs({
+                af = "@function.outer",
+                ["if"] = "@function.inner",
+                ac = "@class.outer",
+                ic = "@class.inner",
+            }) do
+                vim.keymap.set({ "x", "o" }, lhs, function()
+                    require("nvim-treesitter-textobjects.select").select_textobject(capture, "textobjects")
+                end, { desc = "Select " .. capture })
+            end
+            for lhs, method in pairs({ ["]m"] = "goto_next_start", ["[m"] = "goto_previous_start" }) do
+                vim.keymap.set({ "n", "x", "o" }, lhs, function()
+                    require("nvim-treesitter-textobjects.move")[method]("@function.outer", "textobjects")
+                end, { desc = "Move to function" })
+            end
+            for lhs, method in pairs({ ["]a"] = "swap_next", ["[a"] = "swap_previous" }) do
+                vim.keymap.set("n", lhs, function()
+                    require("nvim-treesitter-textobjects.swap")[method]("@parameter.inner")
+                end, { desc = "Swap parameter" })
+            end
 
             local treesitter = require("nvim-treesitter")
             treesitter.setup()
@@ -60,8 +65,6 @@ return {
                 "yaml",
                 "zsh",
             })
-
-            vim.treesitter.language.add("gotmpl")
 
             local grp = vim.api.nvim_create_augroup("treesitter-group", { clear = true })
             vim.api.nvim_create_autocmd("FileType", {

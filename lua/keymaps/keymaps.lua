@@ -10,11 +10,9 @@ vim.keymap.set("n", "<C-c>", ":nohl<CR>", { desc = "Clear search highlighting", 
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "moves lines down in visual selection" })
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "moves lines up in visual selection" })
 
--- Unindent/indent and keep selection (normal and visual modes)
-for _, mode in ipairs({ "n", "v" }) do
-    vim.keymap.set(mode, "<", "<gv", { desc = "Unindent and keep selection" })
-    vim.keymap.set(mode, ">", ">gv", { desc = "Indent and keep selection" })
-end
+-- Unindent/indent and keep the visual selection.
+vim.keymap.set("x", "<", "<gv", { desc = "Unindent and keep selection" })
+vim.keymap.set("x", ">", ">gv", { desc = "Indent and keep selection" })
 
 vim.keymap.set("n", "J", "mzJ`z", { desc = "Join lines without moving cursor" })
 

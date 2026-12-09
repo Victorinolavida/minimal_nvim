@@ -6,9 +6,8 @@ return {
     opts = {
         formatters_by_ft = {
             lua = { "stylua" },
-            -- gofumpt first, goimports/gofmt only when gofumpt is unavailable.
-            go = { "gofumpt", "goimports", "gofmt" },
-            python = { "black", "isort", "ruff_fix", "ruff_organize_imports" },
+            go = { "gofumpt", "gofmt", stop_after_first = true },
+            python = { "ruff_format", "black", stop_after_first = true },
             javascript = { "prettierd", "prettier", stop_after_first = true },
             javascriptreact = { "prettierd", "prettier", stop_after_first = true },
             typescript = { "prettierd", "prettier", stop_after_first = true },
@@ -28,12 +27,6 @@ return {
         -- in the config; lsp.lua deliberately registers no BufWritePre formatter.
         -- Formatting has to be synchronous here so the text is already formatted when it
         -- hits the disk.
-        format_on_save = function(buf)
-            require("conform").format({
-                bufnr = buf,
-                timeout_ms = 1000,
-                lsp_format = "fallback",
-            })
-        end,
+        format_on_save = { timeout_ms = 1000, lsp_format = "fallback" },
     },
 }

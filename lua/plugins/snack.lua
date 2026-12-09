@@ -13,7 +13,7 @@ return {
             desc = "Enter terminal mode",
         },
         {
-            "q",
+            "<C-q>",
             -- Leave terminal mode first so this also works while a job is running.
             "<C-\\><C-n>:q<CR>",
             mode = "t",
@@ -29,8 +29,14 @@ return {
         {
             "<leader>x",
             function()
-                vim.cmd.vsplit()
-                vim.fn.jobstart({ "./" .. vim.fn.expand("%:p") })
+                local path = vim.fn.expand("%:p")
+                if path == "" or vim.fn.executable(path) ~= 1 then
+                    vim.notify("Current file is not executable", vim.log.levels.ERROR)
+                    return
+                end
+                vim.cmd.vnew()
+                vim.fn.jobstart({ path }, { term = true })
+                vim.cmd.startinsert()
             end,
             desc = "Run current file",
         },
