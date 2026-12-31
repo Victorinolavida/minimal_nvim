@@ -36,7 +36,6 @@ return {
                 "tailwindcss",
                 "clangd",
                 "ts_ls",
-                "jdtls",
                 "yamlls",
                 "dockerls",
                 "docker_compose_language_service",
@@ -158,7 +157,7 @@ return {
             })
         end, { desc = "Format buffer" })
         vim.keymap.set("n", "<leader>lr", "<cmd>lsp restart<cr>", { desc = "Restart LSP clients" })
-        vim.keymap.set("n", "df", vim.diagnostic.open_float, { desc = "Show line diagnostics" })
+        vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show line diagnostics" })
         vim.keymap.set("n", "<leader>cc", function()
             vim.lsp.codelens.enable(false, { bufnr = 0 })
             vim.lsp.codelens.enable(true, { bufnr = 0 })
@@ -171,24 +170,12 @@ return {
             vim.lsp.document_color.enable(not vim.lsp.document_color.is_enabled())
         end, { desc = "Toggle document colors" })
 
-        -- Hover on the word under the visual selection.
-        vim.keymap.set("v", "K", function()
-            local bufnr = vim.api.nvim_get_current_buf()
-            local from = vim.api.nvim_buf_get_mark(bufnr, "<")[1]
-            local to = vim.api.nvim_buf_get_mark(bufnr, ">")[1]
-            -- Single line selection: let hover fall back to the word under the cursor.
-            local range = from ~= to
-                    and {
-                        start = { from - 1, 0 },
-                        ["end"] = { to, 0 },
-                    }
-                or nil
-            vim.lsp.buf.hover({ range = range })
-        end, { desc = "Show hover (visual)" })
-
         -- Server notifications/messages are already captured by the default
-        -- `window/logMessage` handler, so just expose the built-in buffers.
-        vim.keymap.set("n", "<leader>fi", "<cmd>LspLog<cr>", { desc = "LSP server messages" })
-        vim.keymap.set("n", "<leader>fI", "<cmd>LspInfo<cr>", { desc = "LSP client info" })
+        -- `window/logMessage` handler, so just expose the log and the health report.
+        -- nvim-lspconfig no longer defines :LspLog/:LspInfo once Neovim ships `:lsp`.
+        vim.keymap.set("n", "<leader>fi", function()
+            vim.cmd.tabedit(vim.fn.fnameescape(vim.lsp.log.get_filename()))
+        end, { desc = "LSP server messages" })
+        vim.keymap.set("n", "<leader>fI", "<cmd>checkhealth vim.lsp<cr>", { desc = "LSP client info" })
     end,
 }

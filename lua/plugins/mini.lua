@@ -26,31 +26,6 @@ return {
         end,
     },
     {
-        "nvim-mini/mini.cmdline",
-        version = false,
-
-        config = function()
-            require("mini.cmdline").setup()
-        end,
-    },
-    {
-        "nvim-mini/mini.notify",
-        version = false,
-        config = function()
-            require("mini.notify").setup({
-                lsp_progress = { enable = false },
-            })
-        end,
-    },
-    {
-        "nvim-mini/mini.indentscope",
-        version = false,
-
-        config = function()
-            require("mini.indentscope").setup()
-        end,
-    },
-    {
         "nvim-mini/mini.hipatterns",
         version = false,
         config = function()
@@ -67,13 +42,6 @@ return {
                     hex_color = hipatterns.gen_highlighter.hex_color(),
                 },
             })
-        end,
-    },
-    {
-        "nvim-mini/mini.cursorword",
-        version = false,
-        config = function()
-            require("mini.cursorword").setup()
         end,
     },
     {

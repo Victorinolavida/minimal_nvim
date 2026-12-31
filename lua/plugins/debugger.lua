@@ -1,8 +1,6 @@
 return {
     "mfussenegger/nvim-dap",
     dependencies = {
-        "leoluz/nvim-dap-go",
-
         "theHamsta/nvim-dap-virtual-text",
 
         "nvim-neotest/nvim-nio",
@@ -85,7 +83,6 @@ return {
             function()
                 require("dap").terminate()
                 require("dapui").close()
-                require("nvim-dap-virtual-text").toggle()
             end,
             desc = "Terminate",
             nowait = true,

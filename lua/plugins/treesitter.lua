@@ -4,8 +4,7 @@ return {
         lazy = false,
         dependencies = {
             {
-
-                "nvim-treesitter-textobjects",
+                "nvim-treesitter/nvim-treesitter-textobjects",
                 branch = "main",
             },
         },

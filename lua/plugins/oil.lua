@@ -19,13 +19,11 @@ return {
                 show_hidden = true,
                 highlight = false,
             },
+            keymaps = {
+                ["<leader>r"] = "actions.refresh",
+            },
         })
         vim.keymap.set("n", "-", oil.open, { desc = "Open parent directory (oil)" })
         vim.keymap.set("n", "<leader>-", oil.toggle_float, { desc = "Open parent directory (oil, float)" })
-        local function refresh_oil()
-            pcall(oil.refresh)
-        end
-
-        vim.keymap.set("n", "<leader>r", refresh_oil, { desc = "Refresh oil" })
     end,
 }

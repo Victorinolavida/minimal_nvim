@@ -2,6 +2,9 @@ return {
     "stevearc/conform.nvim",
     -- Formatting has to be available on the very first `:w`, so do not lazy load it.
     lazy = false,
+    keys = {
+        { "<leader>fF", "<cmd>ConformInfo<cr>", desc = "Formatter information" },
+    },
     ---@type conform.Config
     opts = {
         formatters_by_ft = {

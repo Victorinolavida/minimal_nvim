@@ -32,8 +32,8 @@ require("lazy").setup({
     -- Configure any other settings here. See the documentation for more details.
     -- colorscheme that will be used when installing plugins.
     install = { colorscheme = { "kanagawa" } },
-    -- automatically check for plugin updates
-    checker = { enabled = true, check_outdated = false },
+    -- automatically check for plugin updates, without a notification each time
+    checker = { enabled = true, notify = false },
     -- skip bundled plugins we never use (oil.nvim replaces netrw as the file explorer)
     performance = {
         rtp = {

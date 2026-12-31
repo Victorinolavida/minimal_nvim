@@ -1,5 +1,5 @@
 -- replaces selected text WITHOUT losing what you yanked
-vim.keymap.set("x", "p", [["_dP]], { desc = "Paste over selection without lossing yanked text" })
+vim.keymap.set("x", "p", "P", { desc = "Paste over selection without losing yanked text" })
 
 -- Delete text without saving it to any register
 vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]], { desc = "Delete without yanking" })
@@ -56,6 +56,9 @@ vim.keymap.set("n", "<C-l>", "<C-w>l", { noremap = true, silent = true })
 vim.keymap.set("n", "te", ":tabedit<Return>", { noremap = true, silent = true, desc = "new [t]ab [e]dit" })
 vim.keymap.set("n", "<tab>", ":tabnext<Return>", opts)
 vim.keymap.set("n", "<s-tab>", ":tabprev<Return>", opts)
+-- Keep `<C-i>` (jump forward) separate from `<Tab>`. Needs a terminal that sends extended keys;
+-- elsewhere both keys are the same byte and switch tabs.
+vim.keymap.set("n", "<C-i>", "<C-i>", { desc = "Jump forward" })
 
 vim.keymap.set("n", "<leader>w", "<cmd>write<CR>", { desc = "Write file" })
 

@@ -10,7 +10,8 @@ return {
         {
             "<C-\\>",
             "<C-\\><C-n>",
-            desc = "Enter terminal mode",
+            mode = "t",
+            desc = "Leave terminal mode",
         },
         {
             "<C-q>",
@@ -69,23 +70,7 @@ return {
         -- zen = { enable = true }
     },
     init = function()
-        -- mini.notify also replaces `vim.notify` and loads after snacks.nvim (it uses
-        -- the default priority), so the notifier above would never see a notification.
-        -- Wait for lazy.nvim to finish loading everything before handing `vim.notify`
-        -- back to snacks.
-        vim.api.nvim_create_autocmd("User", {
-            pattern = "LazyDone",
-            once = true,
-            desc = "Let the snacks notifier own vim.notify",
-            callback = function()
-                vim.notify = require("snacks").notifier.notify
-            end,
-        })
-
-        -- snacks.nvim has no progress UI and Neovim 0.11 replaced
-        -- `vim.lsp.set_progress_handler()` with this autocmd, so report progress
-        -- through the notifier. `mini.notify` is not listening for `$/progress`, so a
-        -- progress report never shows up twice.
+        -- Report LSP progress through the Snacks notifier.
         vim.api.nvim_create_autocmd("LspProgress", {
             desc = "LSP progress notifications",
             callback = function(args)

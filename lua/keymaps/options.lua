@@ -36,7 +36,9 @@ vim.o.cmdheight = 0
 vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight when yanking (copying) text",
     callback = function()
-        vim.hl.on_yank()
+        -- `on_yank` was renamed to `hl_op` in Neovim 0.13.
+        local highlight = vim.hl.hl_op or vim.hl.on_yank
+        highlight()
     end,
 })
 

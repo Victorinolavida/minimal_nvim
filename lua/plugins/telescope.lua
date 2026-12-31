@@ -46,6 +46,10 @@ return {
                 -- },
             }),
         })
+        local ok, err = pcall(require("telescope").load_extension, "fzf")
+        if not ok then
+            vim.notify("Telescope fzf extension unavailable: " .. tostring(err), vim.log.levels.WARN)
+        end
 
         local map = vim.keymap.set
         map("n", "<leader>ff", builtin.find_files, { desc = "[s]earch [f]ile" })
